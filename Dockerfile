@@ -1,58 +1,26 @@
-# Base Node.js image
-FROM node:22-alpine AS base
-
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
-# Set working directory
+# Builder: Next.js static export -> /app/out
+# node:22-alpine — interpreted runtime needed for the build step (justification: pnpm + next build)
+FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Build stage
-FROM base AS builder
+RUN corepack enable && corepack prepare pnpm@latest --activate
 
-# Accept build argument for Discord webhook URL
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+
 ARG DISCORD_WEBHOOK_URL
 ENV NEXT_PUBLIC_DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
 
-# Copy package files (pnpm-workspace.yaml carries the allowBuilds list pnpm 11 needs)
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-
-# Install dependencies
-RUN pnpm install --frozen-lockfile
-
-# Copy all files
-COPY . .
-
-# Build the application
 RUN pnpm build
 
-# Production stage
-FROM base AS runner
+# Runtime: scratch-based Rust static-web-server (~5MB compressed, runs as nonroot).
+# No Node, no shell, no libc — just a statically linked file server.
+FROM joseluisq/static-web-server:2
+COPY --from=builder /app/out /public
 
-# Set environment variables
-ENV NODE_ENV=production
+ENV SERVER_PORT=3000
+ENV SERVER_ROOT=/public
 
-# Create a non-root user
-RUN addgroup --system --gid 1001 nodejs \
-    && adduser --system --uid 1001 nextjs
-
-# Set the correct permission for prerender cache
-RUN mkdir .next \
-    && chown nextjs:nodejs .next
-
-# Copy built application from builder stage
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
-
-# Switch to non-root user
-USER nextjs
-
-# Expose port
 EXPOSE 3000
-
-# Set hostname to listen on all interfaces
-ENV HOSTNAME=0.0.0.0
-
-# Start the application
-CMD ["node", "server.js"]
