@@ -145,13 +145,13 @@ export default function Footer() {
 							Reach out for Rust, infrastructure, or collaboration.
 						</p>
 						<a
-							href="mailto:contact@hadi.cherkaoui.ch"
+							href="mailto:contact@hide.cherkaoui.ch"
 							className="inline-flex items-center gap-2 text-(--text-muted) hover:text-[var(--accent-emerald)] transition-colors"
 						>
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
 								<path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z" />
 							</svg>
-							contact@hadi.cherkaoui.ch
+							contact@hide.cherkaoui.ch
 						</a>
 					</div>
 				</div>

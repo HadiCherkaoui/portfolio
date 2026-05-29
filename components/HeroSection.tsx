@@ -93,7 +93,7 @@ export default function HeroSection() {
 					</a>
 					{/* Email */}
 					<a
-						href="mailto:contact@hadi.cherkaoui.ch"
+						href="mailto:contact@hide.cherkaoui.ch"
 						aria-label="Email"
 						className="text-(--text-muted) hover:text-[var(--accent-amber)] transition-all duration-500"
 						style={{ transitionTimingFunction: "var(--ease-signature)" }}

@@ -253,8 +253,8 @@ export default function ContactSection() {
 									},
 									{
 										label: "Email",
-										value: "contact@hadi.cherkaoui.ch",
-										href: "mailto:contact@hadi.cherkaoui.ch",
+										value: "contact@hide.cherkaoui.ch",
+										href: "mailto:contact@hide.cherkaoui.ch",
 									},
 								].map((item) => (
 									<a
