@@ -15,12 +15,18 @@ ENV NEXT_PUBLIC_DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
 
 RUN pnpm build
 
-# Runtime: scratch-based Rust static-web-server (~5MB compressed, runs as nonroot).
-# No Node, no shell, no libc — just a statically linked file server.
+# Runtime: static-web-server's default image is already FROM scratch (~8 MB,
+# 2 layers, 0 CVEs) — nothing but the statically linked Rust file server + the
+# exported assets. (There is no `-scratch` tag; `:2` already IS the scratch one.)
 FROM joseluisq/static-web-server:2
 COPY --from=builder /app/out /public
 
 ENV SERVER_PORT=3000
 ENV SERVER_ROOT=/public
+# Serve it properly without adding anything to the image: gzip/brotli + cache headers.
+ENV SERVER_COMPRESSION=true
+ENV SERVER_CACHE_CONTROL_HEADERS=true
 
+# Run nonroot — the base image defaults to root. 3000 > 1024 so an unprivileged uid binds fine.
+USER 65532:65532
 EXPOSE 3000
