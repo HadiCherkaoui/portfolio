@@ -7,6 +7,7 @@ import StatusRail from "../components/StatusRail.astro";
 import SectionHead from "../components/SectionHead.astro";
 import BuildFeature from "../components/BuildFeature.astro";
 import Panel from "../components/Panel.astro";
+import ContactForm from "../components/ContactForm.astro";
 import { builds, infrastructure, tools, competition, security } from "../data/site";
 ---
 
@@ -81,6 +82,11 @@ import { builds, infrastructure, tools, competition, security } from "../data/si
 					</a>
 				</div>
 			</div>
+		</section>
+
+		<section class="sec" id="contact">
+			<SectionHead n="06" title="Contact" />
+			<ContactForm />
 		</section>
 	</main>
 	<Footer />
