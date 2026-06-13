@@ -2,12 +2,25 @@
 import Layout from "../layout/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import StatusRail from "../components/StatusRail.astro";
+import SectionHead from "../components/SectionHead.astro";
+import BuildFeature from "../components/BuildFeature.astro";
+import { builds } from "../data/site";
 ---
 
 <Layout>
 	<Header />
 	<main class="wrap">
-		<!-- Hero, Builds, Infrastructure, Tools, Competition, Security, Contact added in later tasks -->
+		<section class="hero">
+			<Hero />
+			<StatusRail />
+		</section>
+		<section class="sec" id="builds">
+			<SectionHead n="01" title="What I build" />
+			{builds.map((b) => <BuildFeature build={b} />)}
+		</section>
+		<!-- Infrastructure, Tools, Competition, Security, Contact added in later tasks -->
 	</main>
 	<Footer />
 </Layout>

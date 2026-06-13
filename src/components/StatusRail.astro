@@ -1,0 +1,20 @@
+---
+import { railRows } from "../data/site";
+---
+
+<aside class="rail" aria-label="system readout">
+	<h2><span data-decode># system readout</span></h2>
+	<dl>
+		{
+			railRows.map((r) => (
+				<div class="r">
+					<dt>{r.label}</dt>
+					<dd data-decode>
+						{r.sig && <span class="sig">{r.sig}</span>}
+						{r.value}
+					</dd>
+				</div>
+			))
+		}
+	</dl>
+</aside>

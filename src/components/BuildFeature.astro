@@ -1,0 +1,40 @@
+---
+import type { Build } from "../data/site";
+
+interface Props {
+	build: Build;
+}
+
+const { build } = Astro.props;
+---
+
+<div class="build">
+	<div>
+		<h4>{build.name} <span class="tag">{build.tag}</span></h4>
+		{build.paragraphs.map((p) => <p data-decode-once set:html={p} />)}
+		{
+			build.links.map((l) => (
+				<a class="more" href={l.href} target="_blank" rel="noopener">
+					{l.label}{" "}
+				</a>
+			))
+		}
+	</div>
+	{
+		build.spec && (
+			<div class="manifest" aria-label={`${build.name.toLowerCase()} spec`}>
+				<div class="h">
+					<span data-decode>{build.name.toLowerCase()}.spec</span>
+				</div>
+				{build.spec.map((s) => (
+					<div class="row">
+						<span class="k">{s.k}</span>
+						<span class={s.sig ? "v sig" : "v"} data-decode>
+							{s.v}
+						</span>
+					</div>
+				))}
+			</div>
+		)
+	}
+</div>

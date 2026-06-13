@@ -1,0 +1,14 @@
+---
+import { profile, links } from "../data/site";
+---
+
+<div>
+	<p class="kicker" data-decode>{profile.kicker}</p>
+	<h1><span data-decode-hero>{profile.name}</span></h1>
+	<p class="thesis" data-decode-once set:html={profile.thesisHtml}></p>
+	<p class="lede" data-decode-once set:html={profile.ledeHtml}></p>
+	<div class="cta">
+		<a class="btn pri" href="#builds">Read the Anvil write-up</a>
+		<a class="btn" href={links.gitlab} target="_blank" rel="noopener">GitLab ↗</a>
+	</div>
+</div>
