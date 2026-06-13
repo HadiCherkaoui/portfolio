@@ -6,7 +6,8 @@ import Hero from "../components/Hero.astro";
 import StatusRail from "../components/StatusRail.astro";
 import SectionHead from "../components/SectionHead.astro";
 import BuildFeature from "../components/BuildFeature.astro";
-import { builds } from "../data/site";
+import Panel from "../components/Panel.astro";
+import { builds, infrastructure, tools, competition, security } from "../data/site";
 ---
 
 <Layout>
@@ -20,7 +21,67 @@ import { builds } from "../data/site";
 			<SectionHead n="01" title="What I build" />
 			{builds.map((b) => <BuildFeature build={b} />)}
 		</section>
-		<!-- Infrastructure, Tools, Competition, Security, Contact added in later tasks -->
+
+		<section class="sec" id="infrastructure">
+			<SectionHead n="02" title="Infrastructure" />
+			<div class="panel-grid">
+				{
+					infrastructure.panels.map((p) => (
+						<Panel label={p.label} body={p.body} tags={p.tags} />
+					))
+				}
+			</div>
+			<div class="cta" style="margin-top:28px">
+				{
+					infrastructure.links.map((l) => (
+						<a class="btn" href={l.href} target="_blank" rel="noopener">
+							{l.label} ↗
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="sec" id="tools">
+			<SectionHead n="03" title="Tools" />
+			<div class="panel-grid">
+				{tools.panels.map((p) => <Panel label={p.label} body={p.body} tags={p.tags} />)}
+			</div>
+			<div class="cta" style="margin-top:28px">
+				{
+					tools.links.map((l) => (
+						<a class="btn" href={l.href} target="_blank" rel="noopener">
+							{l.label} ↗
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="sec" id="competition">
+			<SectionHead n="04" title="Competition" />
+			<div class="build">
+				<div>
+					<h4 data-decode>{competition.title}</h4>
+					<p data-decode-once set:html={competition.body} />
+					<p class="kicker" data-decode style="margin-top:18px">
+						{competition.meta.join("   ·   ")}
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="sec" id="security">
+			<SectionHead n="05" title="Security" />
+			<div class="build">
+				<div>
+					<p data-decode-once set:html={security.body} />
+					<a class="more" href={security.link.href} target="_blank" rel="noopener">
+						{security.link.label} →
+					</a>
+				</div>
+			</div>
+		</section>
 	</main>
 	<Footer />
 </Layout>
