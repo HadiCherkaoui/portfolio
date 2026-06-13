@@ -1,6 +1,6 @@
 // Single source of truth for all site copy and links.
-// Copy is captured verbatim from the legacy Next.js components and the
-// "Control Plane" design comp (design-comps/portfolio/comp-1.html).
+// Copy is captured verbatim from the "Control Plane" design comp
+// (design-comps/portfolio/comp-1.html).
 // HTML fragments (<em>, <b>, <code> spans) are intentionally carried inside
 // strings — section components render them via a set:html-style mechanism.
 

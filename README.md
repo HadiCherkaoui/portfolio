@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hadi.cherkaoui.ch
 
-## Getting Started
+Personal portfolio, "Control Plane" design, built with Astro (static).
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Astro** — static output (`dist/`), no server runtime
+- **Tailwind v4** — CSS-first, `@theme` tokens in OKLCH, no config file
+- **TypeScript** — strict, no `any`
+- **Motion** — dependency-free scroll-driven engines: a text-decode glyph transition (`decode.ts`) and a scroll-reactive glyph field (`field.ts`), both in vanilla TS
+- **Fonts** — Schibsted Grotesk + IBM Plex Mono, self-hosted via Fontsource (no external requests)
+
+## Develop
+
+```sh
+pnpm install
+pnpm dev        # dev server at localhost:4321
+pnpm build      # static build → dist/
+pnpm preview    # preview dist/ locally
+pnpm test       # Vitest unit tests
+pnpm check      # astro check (type + template errors)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  layout/         Shell (Layout.astro)
+  components/     Page sections (Hero, Panel, StatusRail, ContactForm, …)
+  scripts/
+    decode.ts     Scroll-driven glyph-decode engine (headings + labels)
+    field.ts      Scroll-velocity-reactive background glyph field
+    contact.ts    Contact form → Discord webhook
+    main.ts       Entry point; wires decode + field to DOM
+  data/
+    site.ts       All site copy and links — single source of truth
+  styles/
+    global.css    OKLCH design tokens + base styles
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## The signature interaction
 
-## Learn More
+Headings and labels decode out of glyph-static as they enter the viewport, tied to scroll position — the effect reverses when scrolled back. Prose sections decode once each time they re-enter view. The background glyph field churns in response to scroll velocity.
 
-To learn more about Next.js, take a look at the following resources:
+`prefers-reduced-motion` collapses all of this to plain text. The page is fully readable with JS disabled.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Static container image (`static-web-server`, no Node runtime) built and pushed via GitLab CI. The CI pipeline runs `pnpm test`, `pnpm check`, and `pnpm build`, then packages the `dist/` output into the container. The contact form posts to a Discord webhook configured via the `DISCORD_WEBHOOK_URL` build argument.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `LICENSE` (AGPL-3.0).
