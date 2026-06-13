@@ -1,0 +1,314 @@
+<!doctype html>
+<!-- direction: corporate-modern (Stripe/Linear/Vercel register) · tension: decode IS the signature motion, now whole-page — DATA (titles/labels/rail/spec/meta) resolves reversibly with scroll position (resolving at both ends), PROSE decodes once on first view then stays readable — over a louder glyph field that churns with scroll velocity. Reduced-motion collapses to clean text -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi Cherkaoui — control plane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:oklch(0.165 0.015 248);
+    --surface:oklch(0.205 0.018 248);
+    --hairline:color-mix(in oklch, oklch(0.94 0.008 248) 13%, transparent);
+    --ink:oklch(0.95 0.008 248);
+    --muted:oklch(0.76 0.015 248);
+    --faint:oklch(0.64 0.015 248);
+    --signal:oklch(0.78 0.13 232);
+    --signal-ink:oklch(0.20 0.04 248);
+    --display:"Schibsted Grotesk",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{
+    margin:0;background:transparent;color:var(--ink);
+    font-family:var(--display);font-weight:400;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-variant-ligatures:common-ligatures contextual;
+  }
+  #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  ::selection{background:var(--signal);color:var(--signal-ink)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.04em;color:var(--faint)}
+  [data-decode],[data-decode-once]{white-space:normal}
+
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);
+    background:color-mix(in oklch,var(--bg) 72%,transparent);border-bottom:1px solid var(--hairline)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .brand b{color:var(--ink);font-weight:500}
+  nav.links{display:flex;gap:28px;align-items:center;font-family:var(--mono);font-size:13px}
+  nav.links a{color:var(--muted)}
+  nav.links a:hover{color:var(--ink)}
+  .live{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-family:var(--mono);font-size:13px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--signal)}
+  @media (prefers-reduced-motion:no-preference){.dot{animation:beat 2.6s var(--ease) infinite}}
+  @keyframes beat{0%,100%{box-shadow:0 0 0 0 color-mix(in oklch,var(--signal) 55%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+
+  main{position:relative;z-index:1}
+  .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,72px);
+    padding:clamp(56px,9vh,120px) 0 clamp(48px,7vh,88px);align-items:start}
+  h1{font-weight:600;line-height:0.94;letter-spacing:-0.03em;margin:18px 0 0;font-size:clamp(52px,9vw,108px)}
+  h1 span{display:inline-block}
+  .thesis{font-size:clamp(22px,2.6vw,32px);font-weight:500;line-height:1.18;letter-spacing:-0.02em;margin:28px 0 0;max-width:18ch}
+  .thesis em{font-style:normal;color:var(--signal)}
+  .lede{color:var(--muted);font-size:17px;line-height:1.6;max-width:48ch;margin:22px 0 0}
+  .lede b{color:var(--ink);font-weight:500}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 0}
+  .btn{font-family:var(--mono);font-size:14px;padding:11px 18px;border:1px solid var(--hairline);color:var(--ink);transition:border-color .3s var(--ease),color .3s var(--ease)}
+  .btn.pri{background:var(--signal);color:var(--signal-ink);border-color:var(--signal);font-weight:500}
+  .btn:hover{border-color:var(--signal);color:var(--signal)}
+  .btn.pri:hover{color:var(--signal-ink);filter:brightness(1.06)}
+
+  .rail{border:1px solid var(--hairline);background:linear-gradient(180deg,var(--surface),color-mix(in oklch,var(--surface) 28%,transparent))}
+  .rail h2{margin:0;padding:14px 18px;border-bottom:1px solid var(--hairline);font-family:var(--mono);font-size:12px;color:var(--faint);font-weight:400}
+  .rail dl{margin:0;padding:6px 18px 14px}
+  .rail .r{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--hairline);font-family:var(--mono);font-size:13px}
+  .rail .r:last-child{border-bottom:0}
+  .rail dt{color:var(--faint)}
+  .rail dd{margin:0;color:var(--ink);text-align:right}
+  .rail dd .sig{color:var(--signal)}
+
+  .sec{padding:clamp(40px,7vh,80px) 0;border-top:1px solid var(--hairline)}
+  .sechead{display:flex;align-items:baseline;gap:16px;margin:0 0 32px}
+  .sechead .n{font-family:var(--mono);font-size:13px;color:var(--signal)}
+  .sechead h3{margin:0;font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-0.02em;display:inline-block}
+  .build{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .build h4{margin:0 0 6px;font-size:21px;font-weight:600}
+  .build .tag{font-family:var(--mono);font-size:12px;color:var(--faint);font-weight:400}
+  .build p{color:var(--muted);font-size:16px;line-height:1.65;margin:16px 0 0;max-width:54ch}
+  .build p code{font-family:var(--mono);font-size:0.86em;color:var(--signal)}
+  .build .more{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;color:var(--signal);font-family:var(--mono);font-size:14px}
+  .build .more:hover{text-decoration:underline}
+  .manifest{border:1px solid var(--hairline);background:color-mix(in oklch,var(--surface) 80%,transparent);font-family:var(--mono);font-size:13px}
+  .manifest .h{padding:11px 16px;border-bottom:1px solid var(--hairline);color:var(--faint);display:inline-block}
+  .manifest .row{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-bottom:1px solid var(--hairline)}
+  .manifest .row:last-child{border-bottom:0}
+  .manifest .k{color:var(--muted)}
+  .manifest .v{color:var(--ink);text-align:right}
+  .manifest .v.sig{color:var(--signal)}
+
+  .rows{border-top:1px solid var(--hairline);margin-top:44px}
+  .prow{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hairline)}
+  .prow .idx{font-family:var(--mono);font-size:13px;color:var(--faint);display:inline-block}
+  .prow .body h5{margin:0;font-size:18px;font-weight:600;display:inline-block}
+  .prow .body p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.6;max-width:64ch}
+  .prow .meta{font-family:var(--mono);font-size:12px;color:var(--faint);text-align:right;white-space:nowrap}
+
+  footer{position:relative;z-index:1;border-top:1px solid var(--hairline);padding:48px 0 64px}
+  .colo{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--faint);line-height:1.8}
+  .colo a{color:var(--muted)}
+  .colo a:hover{color:var(--signal)}
+  .colo .note{max-width:44ch}
+  .colo b{color:var(--muted);font-weight:400}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;gap:36px}
+    .build{grid-template-columns:1fr;gap:28px}
+    nav.links a:not(.live){display:none}
+    .prow{grid-template-columns:auto 1fr;gap:14px}
+    .prow .meta{grid-column:2;text-align:left}
+  }
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><b>hadi</b>.cherkaoui.ch</div>
+    <nav class="links">
+      <a href="#builds">builds</a>
+      <a href="#infra">infrastructure</a>
+      <a href="#contact">contact</a>
+      <span class="live"><span class="dot"></span>open to platform work</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker" data-decode>platform developer · zürich, ch · rust + kubernetes</p>
+      <h1><span data-decode-hero>Hadi Cherkaoui</span></h1>
+      <p class="thesis" data-decode-once>The cluster is <em>the runtime</em>, not an afterthought.</p>
+      <p class="lede" data-decode-once>I write <b>Rust</b> and run Kubernetes on bare metal I operate myself. Most of what I build treats the cluster as the state store — typed APIs, no glue. Currently shipping <b>Anvil</b> on the k0s cluster in my basement.</p>
+      <div class="cta">
+        <a class="btn pri" href="#builds">Read the Anvil write-up</a>
+        <a class="btn" href="https://gitlab.cherkaoui.ch/HadiCherkaoui" target="_blank" rel="noopener">GitLab ↗</a>
+      </div>
+    </div>
+    <aside class="rail" aria-label="system readout">
+      <h2><span data-decode># system readout</span></h2>
+      <dl>
+        <div class="r"><dt>status</dt><dd data-decode><span class="sig">open</span> · platform / cloud-native</dd></div>
+        <div class="r"><dt>location</dt><dd data-decode>Zürich, CH</dd></div>
+        <div class="r"><dt>cluster</dt><dd data-decode>k0s · Ryzen 5 7600X · 64 GB</dd></div>
+        <div class="r"><dt>flagship</dt><dd data-decode>anvil · v1.0 · AGPL</dd></div>
+        <div class="r"><dt>talk</dt><dd data-decode>CNCF Switzerland · 2026</dd></div>
+        <div class="r"><dt>skill 53</dt><dd data-decode><span class="sig">regional 1st</span> · 120 / 120</dd></div>
+        <div class="r"><dt>languages</dt><dd data-decode>Rust · Go · TypeScript</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="sec" id="builds">
+    <div class="sechead"><span class="n" data-decode>01</span><h3 data-decode>What I build</h3></div>
+    <div class="build">
+      <div>
+        <h4>Anvil <span class="tag">— Kubernetes-native game-server panel, in Rust</span></h4>
+        <p data-decode-once>Existing panels (Crafty, Pterodactyl) assume Docker on a single host. Anvil flips it: a Minecraft server is just a shape of <code>StatefulSet + PVC + Service</code>, and scale-to-zero is <code>replicas: 0</code>. One Axum binary drives the cluster through <code>kube-rs</code> typed APIs — no CRDs, no controller, no reconcile loop.</p>
+        <p data-decode-once>The frontend ships as a static export embedded with <code>rust-embed</code>: one distroless image, ~30&nbsp;MB, no Node runtime in production.</p>
+        <a class="more" href="https://gitlab.cherkaoui.ch/HadiCherkaoui/anvil" target="_blank" rel="noopener">gitlab.cherkaoui.ch/HadiCherkaoui/anvil →</a>
+      </div>
+      <div class="manifest" aria-label="anvil spec">
+        <div class="h"><span data-decode>anvil.spec</span></div>
+        <div class="row"><span class="k">runtime</span><span class="v" data-decode>k0s cluster</span></div>
+        <div class="row"><span class="k">control</span><span class="v" data-decode>1 × Axum binary</span></div>
+        <div class="row"><span class="k">k8s api</span><span class="v" data-decode>kube-rs (typed)</span></div>
+        <div class="row"><span class="k">scale-to-zero</span><span class="v sig" data-decode>replicas: 0</span></div>
+        <div class="row"><span class="k">image</span><span class="v sig" data-decode>~30 MB distroless</span></div>
+        <div class="row"><span class="k">store</span><span class="v" data-decode>SQLite</span></div>
+        <div class="row"><span class="k">license</span><span class="v" data-decode>AGPL · v1.0</span></div>
+      </div>
+    </div>
+
+    <div class="rows">
+      <div class="prow">
+        <span class="idx" data-decode>02</span>
+        <div class="body">
+          <h5 data-decode>Lockbox</h5>
+          <p data-decode-once>My first Rust project: an end-to-end-encrypted secrets manager for k8s. Ed25519 keypair auth (no master password), AES-256-GCM, a delta-sync API. A Go controller injects native Secrets — nothing sensitive ever lands in git.</p>
+        </div>
+        <span class="meta" data-decode>rust · go<br>ed25519 · aes-256-gcm</span>
+      </div>
+      <div class="prow">
+        <span class="idx" data-decode>03</span>
+        <div class="body">
+          <h5 data-decode>The homelab</h5>
+          <p data-decode-once>OpnSense on a 10-gig NIC, VLAN-segmented, WiFi 7. A single k0s node deployed by FluxCD from self-hosted GitLab — GitOps end to end, no manual <code style="font-family:var(--mono);color:var(--signal)">kubectl apply</code> in production. Auth through Authentik; backups to Proton.</p>
+        </div>
+        <span class="meta" data-decode>k0s · fluxcd<br>opnsense · authentik</span>
+      </div>
+      <div class="prow">
+        <span class="idx" data-decode>04</span>
+        <div class="body">
+          <h5 data-decode>ICT Championships</h5>
+          <p data-decode-once>Skill 53, Cloud Computing. I won the regional championship with a perfect score — infrastructure and problem-solving under a clock.</p>
+        </div>
+        <span class="meta" data-decode>regional 1st<br>120 / 120</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap colo">
+    <div class="note" data-decode-once>
+      Built in Next.js, exported static, served as a single Rust binary — the same shape as everything else here.
+      Type: Schibsted Grotesk + IBM Plex Mono. No analytics. The cluster it brags about is three metres from where this was written.
+    </div>
+    <div>
+      <a href="https://github.com/HadiCherkaoui" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/hadicherkaoui/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://gitlab.cherkaoui.ch/HadiCherkaoui" target="_blank" rel="noopener">GitLab</a><br>
+      <a href="https://docs.cherkaoui.ch" target="_blank" rel="noopener">docs.cherkaoui.ch</a> ·
+      <a href="mailto:contact@hadi.cherkaoui.ch">contact@hadi.cherkaoui.ch</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const POOL="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/<>#%{}=:+";
+  const rnd=()=>POOL[(Math.random()*POOL.length)|0];
+  const docEl=document.documentElement;
+
+  // text-node engine so inline spans (.sig cyan), <b>, <code>, <em> survive decoding
+  function textNodes(el){const a=[];(function w(n){for(const c of n.childNodes){if(c.nodeType===3)a.push(c);else if(c.nodeType===1)w(c);}})(el);return a;}
+  function model(el){const nodes=textNodes(el),texts=nodes.map(n=>n.nodeValue);return{el,nodes,texts,N:texts.join("").length,last:-2};}
+  function build(t,fn){let gi=0;for(let k=0;k<t.nodes.length;k++){const s=t.texts[k];let o="";for(let j=0;j<s.length;j++){const ch=s[j];o+=(ch===" "||ch==="\n")?ch:fn(ch,gi);gi++;}t.nodes[k].nodeValue=o;}}
+  const scrambleAll=t=>build(t,()=>rnd());
+  const partial=(t,p)=>build(t,(ch,gi)=>(p*t.N>gi+0.5?ch:rnd()));
+  const resolve=t=>{for(let k=0;k<t.nodes.length;k++)t.nodes[k].nodeValue=t.texts[k];};
+
+  // DATA: reversible, tied to scroll position
+  const targets=[...document.querySelectorAll("[data-decode]")].map(model);
+  function lockWidths(){targets.forEach(t=>{t.el.style.minWidth="";t.el.style.minWidth=t.el.getBoundingClientRect().width+"px";});}
+  // end-of-page correction: an element too near the document bottom resolves at MAX scroll
+  function prog(el){
+    const r=el.getBoundingClientRect(),vh=innerHeight||docEl.clientHeight;
+    const a=vh*0.94,b=vh*0.50,maxScroll=Math.max(0,docEl.scrollHeight-vh);
+    const topMin=(r.top+scrollY)-maxScroll,bEff=Math.max(b,topMin),aEff=Math.max(a,bEff+1);
+    return Math.max(0,Math.min(1,(aEff-r.top)/(aEff-bEff)));
+  }
+
+  // PROSE: decode once on first view, then stays resolved (never re-garbles while reading)
+  const onces=[...document.querySelectorAll("[data-decode-once]")].map(model);
+  function playOnce(t){const dur=Math.min(1200,Math.max(450,t.N*9)),s=performance.now();(function tk(now){const p=Math.min(1,(now-s)/dur);if(p>=1){resolve(t);t.el.style.minHeight="";return;}partial(t,p);requestAnimationFrame(tk);})(s);}
+
+  // hero name: play on load + replay when scrolled back into view
+  const hero=document.querySelector("[data-decode-hero]");
+  const heroText=hero?hero.textContent:"";
+  function playHero(dur){if(!hero)return;const s=performance.now(),n=heroText.length;(function tk(now){const p=Math.min(1,(now-s)/dur);let o="";for(let i=0;i<n;i++)o+=heroText[i]===" "?" ":(p*n>i+0.5?heroText[i]:rnd());hero.textContent=o;if(p<1)requestAnimationFrame(tk);else hero.textContent=heroText;})(s);}
+
+  if(RM){targets.forEach(resolve);onces.forEach(resolve);if(hero)hero.textContent=heroText;}
+  else{
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(lockWidths);
+    addEventListener("resize",lockWidths,{passive:true});
+    (function loop(){
+      for(const t of targets){
+        const p=prog(t.el);
+        if(p>=1){if(t.last!==1){resolve(t);t.last=1;}}
+        else if(p<=0){if(t.last!==0){scrambleAll(t);t.last=0;}}
+        else{partial(t,p);t.last=p;}
+      }
+      requestAnimationFrame(loop);
+    })();
+    if(hero){
+      playHero(820);
+      if("IntersectionObserver"in window){let out=false;
+        new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(out){playHero(640);out=false;}}else out=true;}),{threshold:0.55}).observe(hero);}
+    }
+    // prose: scramble immediately (no flash of real text), decode once on first view
+    if(onces.length){
+      onces.forEach(scrambleAll);
+      if("IntersectionObserver"in window){
+        (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{
+          onces.forEach(t=>{t.el.style.minHeight=t.el.getBoundingClientRect().height+"px";});
+          const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=onces.find(o=>o.el===e.target);if(t){playOnce(t);io.unobserve(e.target);}}}),{rootMargin:"0px 0px -10% 0px",threshold:0.06});
+          onces.forEach(t=>io.observe(t.el));
+        });
+      }else onces.forEach(resolve);
+    }
+  }
+
+  // abstract glyph field — churns with scroll velocity, settles to a faint static texture
+  const cv=document.getElementById("field");
+  if(cv){
+    const ctx=cv.getContext("2d");const cell=26,dpr=Math.min(devicePixelRatio||1,2),BASE=0.09;
+    let w,h,cols,rows,grid,lastY=scrollY,churn=0,running=false;
+    function paint(alpha){ctx.clearRect(0,0,w,h);ctx.fillStyle="hsla(208,38%,72%,"+alpha+")";for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)ctx.fillText(grid[y*cols+x],x*cell+4,y*cell+4);}
+    function size(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font="12px ui-monospace, monospace";ctx.textBaseline="top";cols=Math.ceil(w/cell)+1;rows=Math.ceil(h/cell)+1;grid=new Array(cols*rows).fill(0).map(rnd);paint(BASE);}
+    size();addEventListener("resize",size,{passive:true});
+    if(!RM){
+      function frame(){
+        churn*=0.91;
+        const flips=Math.floor((0.015+churn*0.14)*grid.length);
+        for(let k=0;k<flips;k++)grid[(Math.random()*grid.length)|0]=rnd();
+        paint(BASE+churn*0.17);
+        if(churn>0.012)requestAnimationFrame(frame);else{running=false;paint(BASE);}
+      }
+      addEventListener("scroll",()=>{churn=Math.min(1,churn+Math.abs(scrollY-lastY)/600);lastY=scrollY;if(!running){running=true;requestAnimationFrame(frame);}},{passive:true});
+    }
+  }
+})();
+</script>
+</body>
+</html>

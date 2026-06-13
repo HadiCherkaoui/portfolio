@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>comps: portfolio</title>
+<style>
+  body{margin:0;font:13px/1.4 monospace;background:#111;color:#ddd}
+  header{padding:8px 12px;display:flex;gap:8px;align-items:center}
+  button{font:inherit;background:#222;color:#ddd;border:1px solid #444;padding:4px 10px;cursor:pointer}
+  main{display:flex;gap:12px;padding:12px;overflow-x:auto;align-items:flex-start}
+  figure{margin:0;flex:0 0 auto}
+  figcaption{padding:4px 2px;color:#888}
+  iframe{background:#fff;border:1px solid #333;width:var(--w,420px);height:75vh}
+  </style></head><body><header>
+<strong>portfolio</strong>
+<button onclick="document.documentElement.style.setProperty(`--w`,`390px`)">mobile</button>
+  <button onclick="document.documentElement.style.setProperty(`--w`,`720px`)">tablet</button>
+  <button onclick="document.documentElement.style.setProperty(`--w`,`1180px`)">desktop</button>
+  </header><main>
+<figure><figcaption>comp-1.html</figcaption><iframe src="comp-1.html" loading="lazy"></iframe></figure>
+<figure><figcaption>comp-2.html</figcaption><iframe src="comp-2.html" loading="lazy"></iframe></figure>
+<figure><figcaption>comp-3.html</figcaption><iframe src="comp-3.html" loading="lazy"></iframe></figure>
+</main></body></html>

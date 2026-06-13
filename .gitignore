@@ -44,3 +44,6 @@ next-env.d.ts
 .worktrees/
 package-lock.json
 .superpowers
+
+# brainstorm visual companion runtime
+.superpowers/
