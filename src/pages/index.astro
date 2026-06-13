@@ -1,5 +1,13 @@
 ---
-import "../styles/global.css";
+import Layout from "../layout/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ok</title></head>
-<body><h1 class="wrap">ok</h1></body></html>
+
+<Layout>
+	<Header />
+	<main class="wrap">
+		<!-- Hero, Builds, Infrastructure, Tools, Competition, Security, Contact added in later tasks -->
+	</main>
+	<Footer />
+</Layout>

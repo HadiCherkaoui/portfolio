@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Hadi Cherkaoui — platform developer",
+	description = "Platform developer based in Zürich, Switzerland. Building in Rust and Go, running k0s on bare metal, and competing in the ICT Championships.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://hadi.cherkaoui.ch" />
+		<meta property="og:image" content="/og.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	</head>
+	<body>
+		<canvas id="field" aria-hidden="true"></canvas>
+		<slot />
+		<script>
+			import "../scripts/main";
+		</script>
+	</body>
+</html>

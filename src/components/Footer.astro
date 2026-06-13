@@ -1,0 +1,21 @@
+---
+import { links } from "../data/site";
+---
+
+<footer id="colophon">
+	<div class="wrap colo">
+		<div class="note" data-decode-once>
+			Built in Astro, exported static, served from a tiny container — the same
+			shape as everything else here. Type: Schibsted Grotesk + IBM Plex Mono. No
+			analytics. The cluster it brags about is three metres from where this was
+			written.
+		</div>
+		<div>
+			<a href={links.github} target="_blank" rel="noopener">GitHub</a> ·
+			<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
+			<a href={links.gitlab} target="_blank" rel="noopener">GitLab</a><br />
+			<a href={links.docs} target="_blank" rel="noopener">docs.cherkaoui.ch</a> ·
+			<a href={`mailto:${links.email}`}>{links.email}</a>
+		</div>
+	</div>
+</footer>
