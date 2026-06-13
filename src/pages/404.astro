@@ -1,0 +1,47 @@
+---
+import Layout from "../layout/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+	title="404 — Hadi Cherkaoui"
+	description="No resource at that path. Head back to the control plane."
+>
+	<Header />
+	<main class="wrap">
+		<section class="notfound">
+			<p class="kicker" data-decode>GET · status 404</p>
+			<div class="code" data-decode-once>404</div>
+			<p class="thesis">This page isn't in the cluster.</p>
+			<p class="lede">
+				No resource at that path — it was never scheduled, or it's been
+				reconciled away. Everything that does exist starts from the index.
+			</p>
+			<div class="cta">
+				<a class="btn pri" href="/">← Back to the index</a>
+				<a class="btn" href="/#contact">Tell me what you were after</a>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.notfound {
+		padding: clamp(72px, 16vh, 160px) 0 clamp(56px, 9vh, 120px);
+		max-width: 56ch;
+	}
+	.code {
+		font-family: var(--mono);
+		font-weight: 500;
+		line-height: 0.9;
+		letter-spacing: -0.02em;
+		color: var(--signal);
+		font-size: clamp(96px, 22vw, 220px);
+		margin: 14px 0 0;
+	}
+	.notfound .thesis {
+		margin-top: 22px;
+	}
+</style>
