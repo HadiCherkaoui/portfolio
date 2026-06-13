@@ -52,7 +52,7 @@ export const links = {
 	setupDocs: "https://docs.cherkaoui.ch/setup/os-setup",
 	tryhackme: "https://tryhackme.com/p/HadiCherkaoui",
 	talk: "https://www.vshn.ch/en/blog/cloud-native-computing-switzerland-meetup-may-2026-recap/",
-	email: "contact@hadi.cherkaoui.ch",
+	email: "contact@hide.cherkaoui.ch",
 } as const;
 
 export const profile = {
@@ -206,7 +206,7 @@ export const findMe: Array<LinkRef & { value: string }> = [
 	{ label: "TryHackMe", value: "HadiCherkaoui", href: links.tryhackme },
 	{
 		label: "Email",
-		value: "contact@hadi.cherkaoui.ch",
+		value: "contact@hide.cherkaoui.ch",
 		href: `mailto:${links.email}`,
 	},
 ];

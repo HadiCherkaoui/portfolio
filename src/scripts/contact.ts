@@ -19,7 +19,7 @@ export function initContact(form: HTMLFormElement, statusEl: HTMLElement) {
 		const minsLeft = Math.ceil(RATE_LIMIT_MIN - (now - last) / 60000);
 		if (last && minsLeft > 0) {
 			setStatus(
-				`Hold on — you can send another message in ${minsLeft} min. Or email me: contact@hadi.cherkaoui.ch`,
+				`Hold on — you can send another message in ${minsLeft} min. Or email me: contact@hide.cherkaoui.ch`,
 				"info",
 			);
 			return;
@@ -64,10 +64,10 @@ export function initContact(form: HTMLFormElement, statusEl: HTMLElement) {
 			if (!res.ok) throw new Error(`status ${res.status}`);
 			localStorage.setItem(KEY, String(now));
 			form.reset();
-			setStatus("Sent. I'll reply from contact@hadi.cherkaoui.ch.", "ok");
+			setStatus("Sent. I'll reply from contact@hide.cherkaoui.ch.", "ok");
 		} catch {
 			setStatus(
-				"That didn't send. Email me directly: contact@hadi.cherkaoui.ch",
+				"That didn't send. Email me directly: contact@hide.cherkaoui.ch",
 				"err",
 			);
 		} finally {
