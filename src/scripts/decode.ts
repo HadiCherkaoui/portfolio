@@ -127,60 +127,52 @@ export function initDataDecode(els: HTMLElement[]) {
 	requestAnimationFrame(loop);
 }
 
-// PROSE: position-driven one-shot decode — scrambled below the read line, decodes
-// once on approach and stays resolved while in view (and above), re-scrambles when it
-// drops back below the line. Mirrors the data-decode position model, so a section's prose
-// and its spec/data panels are always in the same state (no half-decoded sections).
+// PROSE: the SAME reversible, scroll-position model as the titles/data — so body copy
+// ciphers identically (continuously, both directions), never a static block beside
+// ciphering titles. Height-locked (not width) so a multi-line paragraph doesn't shove
+// the page while it transits the decode band.
 export function initProseDecode(els: HTMLElement[]) {
 	const ts = els.map(model);
 	if (prefersReducedMotion()) {
 		ts.forEach(resolve);
 		return;
 	}
-	ts.forEach(scramble); // start scrambled; no flash of real text
-	const playOnce = (t: Target) => {
-		const myGen = (t.gen = (t.gen ?? 0) + 1);
-		const dur = Math.min(1200, Math.max(450, t.N * 9)),
-			s = performance.now();
-		const tick = (now: number) => {
-			if (t.gen !== myGen) return; // superseded by a re-scramble
-			const p = Math.min(1, (now - s) / dur);
-			if (p >= 1) {
-				resolve(t);
-				t.el.style.minHeight = "";
-				return;
-			}
-			partial(t, p);
-			requestAnimationFrame(tick);
-		};
-		requestAnimationFrame(tick);
-	};
-	const evaluate = () => {
-		const vh = innerHeight || document.documentElement.clientHeight;
-		const line = vh * 0.92; // ~matches data-decode's entry line (a = 0.94)
+	ts.forEach(scramble); // no flash of real text
+	const lock = () =>
+		ts.forEach((t) => {
+			t.el.style.minHeight = "";
+			t.el.style.minHeight = t.el.getBoundingClientRect().height + "px";
+		});
+	(document.fonts?.ready ?? Promise.resolve()).then(lock);
+	addEventListener("resize", lock, { passive: true });
+	const loop = () => {
+		const sh = document.documentElement.scrollHeight,
+			vh = innerHeight;
 		for (const t of ts) {
-			const top = t.el.getBoundingClientRect().top;
-			if (top > line) {
+			const p = computeProgress(
+				t.el.getBoundingClientRect().top,
+				scrollY,
+				vh,
+				sh,
+			);
+			if (p >= 1) {
+				if (t.last !== 1) {
+					resolve(t);
+					t.last = 1;
+				}
+			} else if (p <= 0) {
 				if (t.last !== 0) {
-					t.gen = (t.gen ?? 0) + 1; // cancel any in-flight reveal
 					scramble(t);
 					t.last = 0;
 				}
-			} else if (t.last !== 1) {
-				t.last = 1;
-				playOnce(t);
+			} else {
+				partial(t, p);
+				t.last = p;
 			}
 		}
+		requestAnimationFrame(loop);
 	};
-	(document.fonts?.ready ?? Promise.resolve()).then(() => {
-		ts.forEach(
-			(t) =>
-				(t.el.style.minHeight = t.el.getBoundingClientRect().height + "px"),
-		);
-		evaluate();
-		addEventListener("scroll", evaluate, { passive: true });
-		addEventListener("resize", evaluate, { passive: true });
-	});
+	requestAnimationFrame(loop);
 }
 
 export function initHero(el: HTMLElement) {

@@ -171,11 +171,26 @@ export const tools: { panels: Panel[]; links: LinkRef[] } = {
 	],
 };
 
-export const competition = {
-	title: "ICT Championships",
-	body: "I compete in the ICT Championships Switzerland — Skill 53 (Cloud Computing). I recently won the regional championship with a perfect score of 120/120. The competition covers infrastructure, cloud platforms, and problem-solving under pressure. I also compete in the Swiss Hacking Challenge, Switzerland's national cybersecurity competition.",
-	meta: ["regional 1st", "120 / 120"],
-} as const;
+export interface CompEntry {
+	title: string;
+	subtitle: string;
+	body: string;
+	meta?: string;
+}
+
+export const competitions: CompEntry[] = [
+	{
+		title: "ICT Championships",
+		subtitle: "Skill 53 · Cloud Computing",
+		body: "I compete in the ICT Championships Switzerland — Skill 53 (Cloud Computing). I recently won the regional championship with a perfect score of 120/120. The competition covers infrastructure, cloud platforms, and problem-solving under pressure.",
+		meta: "regional 1st · 120 / 120",
+	},
+	{
+		title: "Swiss Hacking Challenge",
+		subtitle: "national cybersecurity",
+		body: "I also compete in the Swiss Hacking Challenge, Switzerland's national cybersecurity competition.",
+	},
+];
 
 export const security = {
 	body: "I'm working through TryHackMe's ethical hacking path — hands-on labs covering penetration testing, network exploitation, and security tooling. You don't really understand how to defend a system until you've tried to break one.",

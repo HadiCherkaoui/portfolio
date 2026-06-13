@@ -8,7 +8,7 @@ import SectionHead from "../components/SectionHead.astro";
 import BuildFeature from "../components/BuildFeature.astro";
 import Panel from "../components/Panel.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { builds, infrastructure, tools, competition, security } from "../data/site";
+import { builds, infrastructure, tools, competitions, security } from "../data/site";
 ---
 
 <Layout>
@@ -61,14 +61,23 @@ import { builds, infrastructure, tools, competition, security } from "../data/si
 
 		<section class="sec" id="competition">
 			<SectionHead n="04" title="Competition" />
-			<div class="build">
-				<div>
-					<h4 data-decode>{competition.title}</h4>
-					<p data-decode-once set:html={competition.body} />
-					<p class="kicker" data-decode style="margin-top:18px">
-						{competition.meta.join("   ·   ")}
-					</p>
-				</div>
+			<div class="comp-grid">
+				{
+					competitions.map((c) => (
+						<div class="comp">
+							<h4 data-decode>{c.title}</h4>
+							<p class="kicker comp-sub" data-decode>
+								{c.subtitle}
+							</p>
+							<p data-decode-once set:html={c.body} />
+							{c.meta && (
+								<p class="kicker comp-meta" data-decode>
+									{c.meta}
+								</p>
+							)}
+						</div>
+					))
+				}
 			</div>
 		</section>
 
@@ -91,3 +100,39 @@ import { builds, infrastructure, tools, competition, security } from "../data/si
 	</main>
 	<Footer />
 </Layout>
+
+<style>
+	.comp-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(24px, 4vw, 48px);
+	}
+	.comp {
+		border-top: 1px solid var(--hairline);
+		padding-top: 22px;
+	}
+	.comp h4 {
+		margin: 0;
+		font-size: 21px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+	.comp .comp-sub {
+		margin: 6px 0 0;
+	}
+	.comp p:not(.kicker) {
+		margin: 14px 0 0;
+		color: var(--muted);
+		font-size: 15px;
+		line-height: 1.6;
+	}
+	.comp .comp-meta {
+		margin: 14px 0 0;
+		color: var(--signal);
+	}
+	@media (max-width: 880px) {
+		.comp-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
