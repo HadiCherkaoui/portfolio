@@ -1,13 +1,19 @@
-# Build outputs and dependencies
+# Build outputs and dependencies (regenerated inside the builder stage)
 node_modules
-.next
+dist
 out
 build
+.astro
 
 # Local tooling and worktrees
 .worktrees
 .superpowers
 .claude
+
+# Not needed to build the site
+docs
+design-comps
+test
 
 # VCS and editor metadata
 .git

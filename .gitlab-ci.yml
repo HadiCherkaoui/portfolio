@@ -1,22 +1,55 @@
 stages:
+  - test
   - build
 
 variables:
   IMAGE_TAG: "latest"
   DOCKER_HOST: tcp://docker:2375
+  DOCKER_BUILDKIT: "1"
+  # Deterministic pnpm store path so the cache key below always hits.
+  PNPM_STORE: "$CI_PROJECT_DIR/.pnpm-store"
+
+# Type + unit gate: install (frozen) -> test -> check -> build.
+# Caches the pnpm content-addressable store keyed on the lockfile, so an
+# unchanged lockfile reuses downloads across pipelines.
+test:
+  stage: test
+  image: node:22-alpine
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+    policy: pull-push
+  before_script:
+    - corepack enable && corepack prepare pnpm@latest --activate
+    - pnpm config set store-dir "$PNPM_STORE"
+  script:
+    - set -euo pipefail
+    - pnpm install --frozen-lockfile
+    - pnpm test
+    - pnpm check
+    - pnpm build
 
 services:
   - name: docker:24.0.5-dind
     alias: docker
     command: ["dockerd", "--host=tcp://0.0.0.0:2375", "--host=unix:///var/run/docker.sock", "--tls=false"]
 
+# Build + push the static image. Gated on `test` (stage order + needs),
+# only on main. Tags both :latest and the commit SHA for rollback.
 build:
   stage: build
   image: docker:24.0.5
+  needs:
+    - test
   before_script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
   script:
-    - docker build --build-arg DISCORD_WEBHOOK_URL="$DISCORD_WEBHOOK_URL" -t $CI_REGISTRY_IMAGE:$IMAGE_TAG .
-    - docker push $CI_REGISTRY_IMAGE:$IMAGE_TAG
+    - set -euo pipefail
+    - docker build --build-arg DISCORD_WEBHOOK_URL="$DISCORD_WEBHOOK_URL" -t "$CI_REGISTRY_IMAGE:$IMAGE_TAG" -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$IMAGE_TAG"
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
   only:
     - main
