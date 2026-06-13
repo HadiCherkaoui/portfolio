@@ -4,8 +4,9 @@
 # scripts) or `false` (skip them); without an entry pnpm 11 refuses
 # the install with ERR_PNPM_IGNORED_BUILDS.
 #
-# - sharp: Next.js' image processor.
-# - unrs-resolver: native module resolver loaded by eslint-config-next.
+# - esbuild: bundler used by astro, vite, @tailwindcss/vite and vitest;
+#   its postinstall links the platform-correct native binary.
+# - sharp: image processor pulled in by astro.
 allowBuilds:
+  esbuild: true
   sharp: true
-  unrs-resolver: true
