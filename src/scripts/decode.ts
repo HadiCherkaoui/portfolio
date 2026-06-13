@@ -51,6 +51,7 @@ type Target = {
 	N: number;
 	last: number;
 	inView?: boolean;
+	resolved?: boolean;
 };
 
 function textNodes(el: Node): Text[] {
@@ -136,6 +137,7 @@ export function initProseDecode(els: HTMLElement[]) {
 	}
 	ts.forEach(scramble); // no flash of real text
 	const playOnce = (t: Target) => {
+		t.resolved = false;
 		const dur = Math.min(1200, Math.max(450, t.N * 9)),
 			s = performance.now();
 		const tick = (now: number) => {
@@ -143,6 +145,7 @@ export function initProseDecode(els: HTMLElement[]) {
 			if (p >= 1) {
 				resolve(t);
 				t.el.style.minHeight = "";
+				t.resolved = true;
 				return;
 			}
 			partial(t, p);
@@ -171,6 +174,17 @@ export function initProseDecode(els: HTMLElement[]) {
 			{ threshold: 0.06, rootMargin: "0px 0px -8% 0px" },
 		);
 		ts.forEach((t) => io.observe(t.el));
+		const reconcile = () => {
+			for (const t of ts) {
+				if (t.inView || t.resolved) continue;
+				if (t.el.getBoundingClientRect().bottom < 0) {
+					resolve(t);
+					t.resolved = true;
+				}
+			}
+		};
+		addEventListener("scroll", reconcile, { passive: true });
+		requestAnimationFrame(reconcile); // catch hash/deep-link landing on load
 	});
 }
 

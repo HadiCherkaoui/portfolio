@@ -37,13 +37,6 @@ export interface Panel {
 	tags: string[];
 }
 
-export interface ProofItem {
-	idx: string;
-	title: string;
-	body: string;
-	meta: string;
-}
-
 export const links = {
 	github: "https://github.com/HadiCherkaoui",
 	linkedin: "https://www.linkedin.com/in/hadicherkaoui/",

@@ -12,13 +12,15 @@ const { build } = Astro.props;
 	<div>
 		<h4>{build.name} <span class="tag">{build.tag}</span></h4>
 		{build.paragraphs.map((p) => <p data-decode-once set:html={p} />)}
-		{
-			build.links.map((l) => (
-				<a class="more" href={l.href} target="_blank" rel="noopener">
-					{l.label}{" "}
-				</a>
-			))
-		}
+		<div class="build-links">
+			{
+				build.links.map((l) => (
+					<a class="more" href={l.href} target="_blank" rel="noopener">
+						{l.label}
+					</a>
+				))
+			}
+		</div>
 	</div>
 	{
 		build.spec && (
@@ -38,3 +40,16 @@ const { build } = Astro.props;
 		)
 	}
 </div>
+
+<style>
+	.build-links {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		align-items: flex-start;
+		margin-top: 22px;
+	}
+	.build-links .more {
+		margin-top: 0;
+	}
+</style>
