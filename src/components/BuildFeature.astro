@@ -52,4 +52,10 @@ const { build } = Astro.props;
 	.build-links .more {
 		margin-top: 0;
 	}
+	/* separate consecutive builds (Anvil → Lockbox) so they don't crowd */
+	.build + .build {
+		margin-top: clamp(44px, 6vh, 80px);
+		padding-top: clamp(36px, 5vh, 64px);
+		border-top: 1px solid var(--hairline);
+	}
 </style>

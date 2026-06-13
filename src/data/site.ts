@@ -65,7 +65,7 @@ export const profile = {
 	thesisHtml: "The cluster is <em>the runtime</em>, not an afterthought.",
 	// hero opening paragraph; <b> wraps the key terms as in the comp
 	ledeHtml:
-		"I write <b>Rust</b> and run Kubernetes on bare metal I operate myself. Most of what I build treats the cluster as the state store — typed APIs, no glue. Currently shipping <b>Anvil</b> on the k0s cluster in my basement.",
+		"I mostly write <b>Rust</b> and <b>Go</b>, and run Kubernetes on bare metal I operate myself. Most of what I build treats the cluster as the state store — typed APIs, no glue.",
 } as const;
 
 export const railRows: RailRow[] = [
@@ -110,6 +110,15 @@ export const builds: Build[] = [
 		links: [
 			{ label: "Lockbox on GitLab", href: links.lockbox },
 			{ label: "Controller on GitLab", href: links.lockboxController },
+		],
+		spec: [
+			{ k: "language", v: "Rust (2024)" },
+			{ k: "auth", v: "Ed25519 keypair", sig: true },
+			{ k: "encryption", v: "AES-256-GCM", sig: true },
+			{ k: "controller", v: "Go · controller-runtime" },
+			{ k: "k8s api", v: "native Secrets, no CRDs" },
+			{ k: "cli", v: "lbx" },
+			{ k: "license", v: "AGPL v3" },
 		],
 	},
 ];
@@ -164,7 +173,7 @@ export const tools: { panels: Panel[]; links: LinkRef[] } = {
 
 export const competition = {
 	title: "ICT Championships",
-	body: "I compete in the ICT Championships Switzerland — Skill 53 (Cloud Computing). I recently won the regional championship with a perfect score of 120/120. The competition covers infrastructure, cloud platforms, and problem-solving under pressure.",
+	body: "I compete in the ICT Championships Switzerland — Skill 53 (Cloud Computing). I recently won the regional championship with a perfect score of 120/120. The competition covers infrastructure, cloud platforms, and problem-solving under pressure. I also compete in the Swiss Hacking Challenge, Switzerland's national cybersecurity competition.",
 	meta: ["regional 1st", "120 / 120"],
 } as const;
 

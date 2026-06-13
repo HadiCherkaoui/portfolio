@@ -50,8 +50,7 @@ type Target = {
 	texts: string[];
 	N: number;
 	last: number;
-	inView?: boolean;
-	resolved?: boolean;
+	gen?: number;
 };
 
 function textNodes(el: Node): Text[] {
@@ -128,24 +127,27 @@ export function initDataDecode(els: HTMLElement[]) {
 	requestAnimationFrame(loop);
 }
 
-// PROSE: replay a fire-once decode each time the element (re)enters the viewport — both directions.
+// PROSE: position-driven one-shot decode — scrambled below the read line, decodes
+// once on approach and stays resolved while in view (and above), re-scrambles when it
+// drops back below the line. Mirrors the data-decode position model, so a section's prose
+// and its spec/data panels are always in the same state (no half-decoded sections).
 export function initProseDecode(els: HTMLElement[]) {
 	const ts = els.map(model);
 	if (prefersReducedMotion()) {
 		ts.forEach(resolve);
 		return;
 	}
-	ts.forEach(scramble); // no flash of real text
+	ts.forEach(scramble); // start scrambled; no flash of real text
 	const playOnce = (t: Target) => {
-		t.resolved = false;
+		const myGen = (t.gen = (t.gen ?? 0) + 1);
 		const dur = Math.min(1200, Math.max(450, t.N * 9)),
 			s = performance.now();
 		const tick = (now: number) => {
+			if (t.gen !== myGen) return; // superseded by a re-scramble
 			const p = Math.min(1, (now - s) / dur);
 			if (p >= 1) {
 				resolve(t);
 				t.el.style.minHeight = "";
-				t.resolved = true;
 				return;
 			}
 			partial(t, p);
@@ -153,38 +155,31 @@ export function initProseDecode(els: HTMLElement[]) {
 		};
 		requestAnimationFrame(tick);
 	};
+	const evaluate = () => {
+		const vh = innerHeight || document.documentElement.clientHeight;
+		const line = vh * 0.92; // ~matches data-decode's entry line (a = 0.94)
+		for (const t of ts) {
+			const top = t.el.getBoundingClientRect().top;
+			if (top > line) {
+				if (t.last !== 0) {
+					t.gen = (t.gen ?? 0) + 1; // cancel any in-flight reveal
+					scramble(t);
+					t.last = 0;
+				}
+			} else if (t.last !== 1) {
+				t.last = 1;
+				playOnce(t);
+			}
+		}
+	};
 	(document.fonts?.ready ?? Promise.resolve()).then(() => {
 		ts.forEach(
 			(t) =>
 				(t.el.style.minHeight = t.el.getBoundingClientRect().height + "px"),
 		);
-		const map = new Map(ts.map((t) => [t.el, t] as const));
-		const io = new IntersectionObserver(
-			(es) =>
-				es.forEach((e) => {
-					const t = map.get(e.target as HTMLElement);
-					if (!t) return;
-					if (e.isIntersecting) {
-						if (!t.inView) {
-							t.inView = true;
-							playOnce(t);
-						}
-					} else t.inView = false;
-				}),
-			{ threshold: 0.06, rootMargin: "0px 0px -8% 0px" },
-		);
-		ts.forEach((t) => io.observe(t.el));
-		const reconcile = () => {
-			for (const t of ts) {
-				if (t.inView || t.resolved) continue;
-				if (t.el.getBoundingClientRect().bottom < 0) {
-					resolve(t);
-					t.resolved = true;
-				}
-			}
-		};
-		addEventListener("scroll", reconcile, { passive: true });
-		requestAnimationFrame(reconcile); // catch hash/deep-link landing on load
+		evaluate();
+		addEventListener("scroll", evaluate, { passive: true });
+		addEventListener("resize", evaluate, { passive: true });
 	});
 }
 
