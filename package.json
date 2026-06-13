@@ -12,6 +12,8 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/schibsted-grotesk": "^5.2.8",
     "astro": "^6.4.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
