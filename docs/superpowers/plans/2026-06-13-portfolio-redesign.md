@@ -95,7 +95,7 @@ pnpm remove next eslint-config-next @next/font 2>/dev/null || true
 Run:
 ```bash
 pnpm add astro
-pnpm add -D @astrojs/check typescript vitest @vitejs/plugin-... # (no extra vite plugin needed for plain TS)
+pnpm add -D @astrojs/check typescript vitest
 pnpm add -D tailwindcss @tailwindcss/vite
 ```
 Expected: `astro`, `tailwindcss`, `@tailwindcss/vite`, `vitest` in `package.json`.
