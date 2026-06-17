@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { links } from "../data/site";
 
 interface Props {
 	title?: string;
@@ -10,6 +11,37 @@ const {
 	title = "Hadi Cherkaoui — platform developer",
 	description = "Platform developer based in Zürich, Switzerland. Building in Rust and Go, running k0s on bare metal, and competing in the ICT Championships.",
 } = Astro.props;
+
+// Canonical schema.org Person — the site's authoritative identity record for
+// "Hadi Cherkaoui". Emitted as one JSON-LD block in the <head> of every page so
+// search engines resolve the name to a single Knowledge Graph entity.
+// One static block of hardcoded facts; edit the values here directly.
+const personSchema = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	"@id": "https://hadi.cherkaoui.ch/#person",
+	name: "Hadi Cherkaoui",
+	url: "https://hadi.cherkaoui.ch",
+	jobTitle: "platform developer",
+	worksFor: {
+		"@type": "Organization",
+		name: "CM Informatik AG",
+		url: "https://cmi.ch",
+	},
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Zürich",
+		addressCountry: "Switzerland",
+	},
+	sameAs: [
+		links.github,
+		links.linkedin,
+		links.gitlab,
+		links.tryhackme,
+		// Wikidata entity — strongest Knowledge Graph identity signal.
+		"https://www.wikidata.org/wiki/Q140262609",
+	],
+};
 ---
 
 <!doctype html>
@@ -29,6 +61,8 @@ const {
 
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</head>
 	<body>
 		<canvas id="field" aria-hidden="true"></canvas>
