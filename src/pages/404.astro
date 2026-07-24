@@ -1,26 +1,34 @@
 ---
-import Layout from "../layout/Layout.astro";
-import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { heroMedia } from "../data/site";
+import Layout from "../layout/Layout.astro";
+
+// Off the map: the survey ran out, so the massif becomes a painting — the ink
+// rendition of the same mountain, unmeasured.
 ---
 
 <Layout
 	title="404 — Hadi Cherkaoui"
-	description="No resource at that path. Head back to the control plane."
+	description="No resource at that path. Back to the survey."
 >
-	<Header />
-	<main class="wrap">
+	<main>
 		<section class="notfound">
-			<p class="kicker" data-decode>GET · status 404</p>
-			<div class="code" data-decode-once>404</div>
-			<p class="thesis">This page isn't in the cluster.</p>
-			<p class="lede">
-				No resource at that path — it was never scheduled, or it's been
-				reconciled away. Everything that does exist starts from the index.
-			</p>
-			<div class="cta">
-				<a class="btn pri" href="/">← Back to the index</a>
-				<a class="btn" href="/#contact">Tell me what you were after</a>
+			<div class="nf-media" aria-hidden="true">
+				<img src={heroMedia.ink} alt="" />
+			</div>
+			<div class="nf-scrim" aria-hidden="true"></div>
+			<div class="nf-body">
+				<p class="plate">Plate — uncharted · no bearing · 404</p>
+				<div class="code" aria-hidden="true">404 <small>m?</small></div>
+				<p class="nf-thesis">You're off the map.</p>
+				<p class="lede">
+					No resource at that path — it was never surveyed, or it's been
+					reconciled away. The descent starts from the summit.
+				</p>
+				<div class="cta-row">
+					<a class="btn pri" href="/">← Back to the summit</a>
+					<a class="btn" href="/#contact">Tell me what you were after</a>
+				</div>
 			</div>
 		</section>
 	</main>
@@ -29,19 +37,65 @@ import Footer from "../components/Footer.astro";
 
 <style>
 	.notfound {
-		padding: clamp(72px, 16vh, 160px) 0 clamp(56px, 9vh, 120px);
-		max-width: 56ch;
+		position: relative;
+		min-height: 88svh;
+		padding: clamp(84px, 16svh, 170px) var(--gutter) clamp(56px, 9svh, 120px);
+		display: grid;
+		align-content: center;
+		overflow: hidden;
+	}
+	.nf-media {
+		position: absolute;
+		inset: 0;
+	}
+	.nf-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 70%;
+	}
+	.nf-scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			var(--ground) 0%,
+			color-mix(in oklch, var(--ground) 78%, transparent) 30%,
+			color-mix(in oklch, var(--ground) 45%, transparent) 62%,
+			color-mix(in oklch, var(--ground) 20%, transparent) 100%
+		);
+	}
+	.nf-body {
+		position: relative;
+		z-index: 1;
 	}
 	.code {
-		font-family: var(--mono);
-		font-weight: 500;
+		font-family: var(--display);
+		font-weight: 150;
+		font-stretch: 118%;
 		line-height: 0.9;
-		letter-spacing: -0.02em;
-		color: var(--signal);
-		font-size: clamp(96px, 22vw, 220px);
-		margin: 14px 0 0;
+		letter-spacing: -0.012em;
+		color: var(--glow);
+		font-size: calc(clamp(110px, 21vw, 260px) * 1.09);
+		margin: 16px 0 0;
+		font-variant-numeric: tabular-nums;
 	}
-	.notfound .thesis {
-		margin-top: 22px;
+	.code small {
+		font-size: 0.32em;
+		font-weight: 250;
+		color: var(--faint);
+	}
+	.nf-thesis {
+		margin: 22px 0 0;
+		font-size: 22px;
+		font-weight: 500;
+	}
+	.notfound .lede {
+		max-width: 52ch;
+	}
+	@media (min-width: 1081px) {
+		.notfound {
+			padding-left: var(--rail-gutter);
+		}
 	}
 </style>

@@ -48,6 +48,14 @@ Headings and labels decode out of glyph-static as they enter the viewport, tied 
 
 Static container image (`static-web-server`, no Node runtime) built and pushed via GitLab CI. The CI pipeline runs `pnpm test`, `pnpm check`, and `pnpm build`, then packages the `dist/` output into the container. The contact form posts to a Discord webhook configured via the `DISCORD_WEBHOOK_URL` build argument.
 
+
+## Asset provenance
+
+The hero massif and the 404's ink rendition (`public/media/massif-*`) are AI-generated
+(fal.ai, 2026-07-24; the hero still is the settled final frame of a Kling v3 camera move,
+source image via nano-banana-pro), graded to the site's palette. Everything else — layout,
+type system, code, copy — is hand-made.
+
 ## License
 
 See `LICENSE` (AGPL-3.0).

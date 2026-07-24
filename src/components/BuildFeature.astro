@@ -8,54 +8,31 @@ interface Props {
 const { build } = Astro.props;
 ---
 
-<div class="build">
+<article class="build">
 	<div>
-		<h4>{build.name} <span class="tag">{build.tag}</span></h4>
-		{build.paragraphs.map((p) => <p data-decode-once set:html={p} />)}
-		<div class="build-links">
+		<h3>{build.name}</h3>
+		<p class="tag">{build.tag.replace(/^—\s*/, "")}</p>
+		{build.paragraphs.map((p) => <p set:html={p} />)}
+		<p class="links-row">
 			{
 				build.links.map((l) => (
-					<a class="more" href={l.href} target="_blank" rel="noopener">
-						{l.label}
+					<a href={l.href} target="_blank" rel="noopener">
+						{l.label.replace(/\s*→$/, "")}
 					</a>
 				))
 			}
-		</div>
+		</p>
 	</div>
 	{
 		build.spec && (
-			<div class="manifest" aria-label={`${build.name.toLowerCase()} spec`}>
-				<div class="h">
-					<span data-decode>{build.name.toLowerCase()}.spec</span>
-				</div>
+			<dl class="spec" aria-label={`${build.name} spec`}>
 				{build.spec.map((s) => (
-					<div class="row">
-						<span class="k">{s.k}</span>
-						<span class={s.sig ? "v sig" : "v"} data-decode>
-							{s.v}
-						</span>
+					<div>
+						<dt>{s.k}</dt>
+						<dd class={s.sig ? "sig" : undefined}>{s.v}</dd>
 					</div>
 				))}
-			</div>
+			</dl>
 		)
 	}
-</div>
-
-<style>
-	.build-links {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		align-items: flex-start;
-		margin-top: 22px;
-	}
-	.build-links .more {
-		margin-top: 0;
-	}
-	/* separate consecutive builds (Anvil → Lockbox) so they don't crowd */
-	.build + .build {
-		margin-top: clamp(44px, 6vh, 80px);
-		padding-top: clamp(36px, 5vh, 64px);
-		border-top: 1px solid var(--hairline);
-	}
-</style>
+</article>

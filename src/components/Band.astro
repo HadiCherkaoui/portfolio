@@ -1,0 +1,31 @@
+---
+// Altitude opener band — the strata rhythm's "air". One per section; the huge
+// thin figure is the section marker (structural scale, never per-row).
+interface Props {
+	id?: string;
+	alt: number;
+	n?: string;
+	title?: string;
+	variant?: "default" | "cloud" | "valley";
+}
+
+const { id, alt, n, title, variant = "default" } = Astro.props;
+const fmt = (v: number) => v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "’");
+const cls = ["band", variant === "cloud" && "b-cloud", variant === "valley" && "b-valley"]
+	.filter(Boolean)
+	.join(" ");
+---
+
+<div class={cls} id={id}>
+	{variant === "cloud" && <div class="cloudsea" aria-hidden="true" />}
+	<div class="alt-fig">{fmt(alt)} <small>m</small></div>
+	{
+		title && (
+			<div class="band-title">
+				{n && <span class="n">{n}</span>}
+				<h2>{title}</h2>
+			</div>
+		)
+	}
+	<slot />
+</div>

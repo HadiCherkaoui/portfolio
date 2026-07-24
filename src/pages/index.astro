@@ -1,38 +1,56 @@
 ---
-import Layout from "../layout/Layout.astro";
-import Header from "../components/Header.astro";
+import Band from "../components/Band.astro";
+import BuildFeature from "../components/BuildFeature.astro";
+import ContactForm from "../components/ContactForm.astro";
 import Footer from "../components/Footer.astro";
 import Hero from "../components/Hero.astro";
-import StatusRail from "../components/StatusRail.astro";
-import SectionHead from "../components/SectionHead.astro";
-import BuildFeature from "../components/BuildFeature.astro";
 import Panel from "../components/Panel.astro";
-import ContactForm from "../components/ContactForm.astro";
-import { builds, infrastructure, tools, competitions, security } from "../data/site";
+import Rail from "../components/Rail.astro";
+import {
+	builds,
+	competitions,
+	infrastructure,
+	links,
+	sections,
+	security,
+	statement,
+	tools,
+} from "../data/site";
+import Layout from "../layout/Layout.astro";
+
+const sec = Object.fromEntries(sections.map((s) => [s.id, s]));
 ---
 
 <Layout>
-	<Header />
-	<main class="wrap">
-		<section class="hero">
-			<Hero />
-			<StatusRail />
-		</section>
-		<section class="sec" id="builds">
-			<SectionHead n="01" title="What I build" />
+	<a class="skip" href="#builds">Skip to content</a>
+	<Rail />
+	<main>
+		<Hero />
+
+		<Band
+			id="builds"
+			alt={sec.builds.alt}
+			n={sec.builds.n}
+			title={sec.builds.title}
+		/>
+		<section class="zone" aria-label="Builds">
 			{builds.map((b) => <BuildFeature build={b} />)}
 		</section>
 
-		<section class="sec" id="infrastructure">
-			<SectionHead n="02" title="Infrastructure" />
-			<div class="panel-grid">
-				{
-					infrastructure.panels.map((p) => (
-						<Panel label={p.label} body={p.body} tags={p.tags} />
-					))
-				}
-			</div>
-			<div class="cta" style="margin-top:28px">
+		<Band
+			id="infrastructure"
+			alt={sec.infrastructure.alt}
+			n={sec.infrastructure.n}
+			title={sec.infrastructure.title}
+			variant="cloud"
+		/>
+		<section class="zone" aria-label="Infrastructure">
+			{
+				infrastructure.panels.map((p) => (
+					<Panel label={p.label} body={p.body} tags={p.tags} />
+				))
+			}
+			<div class="cta-row">
 				{
 					infrastructure.links.map((l) => (
 						<a class="btn" href={l.href} target="_blank" rel="noopener">
@@ -43,12 +61,10 @@ import { builds, infrastructure, tools, competitions, security } from "../data/s
 			</div>
 		</section>
 
-		<section class="sec" id="tools">
-			<SectionHead n="03" title="Tools" />
-			<div class="panel-grid">
-				{tools.panels.map((p) => <Panel label={p.label} body={p.body} tags={p.tags} />)}
-			</div>
-			<div class="cta" style="margin-top:28px">
+		<Band id="tools" alt={sec.tools.alt} n={sec.tools.n} title={sec.tools.title} />
+		<section class="zone" aria-label="Tools">
+			{tools.panels.map((p) => <Panel label={p.label} body={p.body} tags={p.tags} />)}
+			<div class="cta-row">
 				{
 					tools.links.map((l) => (
 						<a class="btn" href={l.href} target="_blank" rel="noopener">
@@ -59,80 +75,70 @@ import { builds, infrastructure, tools, competitions, security } from "../data/s
 			</div>
 		</section>
 
-		<section class="sec" id="competition">
-			<SectionHead n="04" title="Competition" />
+		<div class="band b-note" aria-label="Field note">
+			<p class="attr pre">— {statement.alt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "’")} m · {statement.kicker}</p>
+			<p class="statement" set:html={statement.html} />
+			<p class="attr">{statement.attr}</p>
+		</div>
+
+		<Band
+			id="competition"
+			alt={sec.competition.alt}
+			n={sec.competition.n}
+			title={sec.competition.title}
+		/>
+		<section class="zone" aria-label="Competition">
 			<div class="comp-grid">
 				{
 					competitions.map((c) => (
 						<div class="comp">
-							<h4 data-decode>{c.title}</h4>
-							<p class="kicker comp-sub" data-decode>
-								{c.subtitle}
-							</p>
-							<p data-decode-once set:html={c.body} />
-							{c.meta && (
-								<p class="kicker comp-meta" data-decode>
-									{c.meta}
-								</p>
-							)}
+							<h3>{c.title}</h3>
+							<p class="sub">{c.subtitle}</p>
+							<p set:html={c.body} />
+							{c.meta && <p class="meta">{c.meta}</p>}
 						</div>
 					))
 				}
 			</div>
 		</section>
 
-		<section class="sec" id="security">
-			<SectionHead n="05" title="Security" />
-			<div class="build">
+		<Band
+			id="security"
+			alt={sec.security.alt}
+			n={sec.security.n}
+			title={sec.security.title}
+		/>
+		<section class="zone" aria-label="Security">
+			<div class="row">
+				<h3>Offense, studied</h3>
 				<div>
-					<p data-decode-once set:html={security.body} />
-					<a class="more" href={security.link.href} target="_blank" rel="noopener">
-						{security.link.label} →
-					</a>
+					<p set:html={security.body} />
+					<div class="cta-row">
+						<a class="btn" href={security.link.href} target="_blank" rel="noopener">
+							{security.link.label} ↗
+						</a>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="sec" id="contact">
-			<SectionHead n="06" title="Contact" />
+		<Band
+			id="contact"
+			alt={sec.contact.alt}
+			n={sec.contact.n}
+			title={sec.contact.title}
+			variant="valley"
+		/>
+		<section class="zone" aria-label="Contact">
+			<p class="lede" style="margin-top:0">
+				Open to platform work — <b>Rust</b>, <b>Go</b>, Kubernetes, ideally all
+				three at once. The descent ends at 408 m, which is where I live.
+			</p>
+			<div class="cta-row" style="margin-bottom:40px">
+				<a class="btn pri" href={`mailto:${links.email}`}>Write to {links.email}</a>
+			</div>
 			<ContactForm />
 		</section>
 	</main>
 	<Footer />
 </Layout>
-
-<style>
-	.comp-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(24px, 4vw, 48px);
-	}
-	.comp {
-		border-top: 1px solid var(--hairline);
-		padding-top: 22px;
-	}
-	.comp h4 {
-		margin: 0;
-		font-size: 21px;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-	}
-	.comp .comp-sub {
-		margin: 6px 0 0;
-	}
-	.comp p:not(.kicker) {
-		margin: 14px 0 0;
-		color: var(--muted);
-		font-size: 15px;
-		line-height: 1.6;
-	}
-	.comp .comp-meta {
-		margin: 14px 0 0;
-		color: var(--signal);
-	}
-	@media (max-width: 880px) {
-		.comp-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>

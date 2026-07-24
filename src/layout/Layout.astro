@@ -56,8 +56,9 @@ const personSchema = {
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://hadi.cherkaoui.ch" />
-		<meta property="og:image" content="/og.png" />
+		<meta property="og:image" content="/media/og.jpg" />
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#10131c" />
 
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -65,7 +66,6 @@ const personSchema = {
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</head>
 	<body>
-		<canvas id="field" aria-hidden="true"></canvas>
 		<slot />
 		<script>
 			import "../scripts/main";

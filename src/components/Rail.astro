@@ -1,0 +1,23 @@
+---
+import { sections, survey } from "../data/site";
+
+// The survey rail: live altimeter + section index. On narrow screens it
+// collapses to a top strip (altimeter + wordmark), keeping the conceit.
+const fmt = (n: number) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "’");
+---
+
+<nav class="rail" aria-label="Survey index" data-top={survey.top} data-bottom={survey.bottom}>
+	<div class="alt">alt <b data-altimeter>{fmt(survey.top)}</b> m</div>
+	<div class="brand">hadi.cherkaoui.ch</div>
+	<ol>
+		{
+			sections.map((s) => (
+				<li data-s={s.id}>
+					<a href={`#${s.id}`}>
+						{s.n} · {s.id}
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</nav>

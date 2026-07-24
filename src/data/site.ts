@@ -182,13 +182,8 @@ export const competitions: CompEntry[] = [
 	{
 		title: "ICT Championships",
 		subtitle: "Skill 53 · Cloud Computing",
-		body: "I compete in the ICT Championships Switzerland — Skill 53 (Cloud Computing). I recently won the regional championship with a perfect score of 120/120. The competition covers infrastructure, cloud platforms, and problem-solving under pressure.",
-		meta: "regional 1st · 120 / 120",
-	},
-	{
-		title: "Swiss Hacking Challenge",
-		subtitle: "national cybersecurity",
-		body: "I also compete in the Swiss Hacking Challenge, Switzerland's national cybersecurity competition.",
+		body: "I compete in the ICT Championships Switzerland — Skill 53 (Cloud Computing). I won the regional championship with a perfect score of 120/120, and next year I'm going to the nationals in cloud computing.",
+		meta: "regional 1st · 120 / 120 · nationals next",
 	},
 ];
 
@@ -206,6 +201,59 @@ export const socials: LinkRef[] = [
 	{ label: "TryHackMe", href: links.tryhackme },
 	{ label: "Email", href: `mailto:${links.email}` },
 ];
+
+// ── Massif structure (2026-07-24 refactor) ─────────────────────────────
+// The descent: real reference altitudes — 4’478 m is the Matterhorn's summit,
+// 408 m is Zürich's elevation. Formatted with the Swiss apostrophe separator.
+
+export const survey = {
+	top: 4478,
+	bottom: 408,
+	plate: "Plate I — bare metal",
+	coords: "47.3769° N · 8.5417° E",
+	surveyed: "2026-07-24",
+} as const;
+
+export interface SectionMeta {
+	id: string;
+	n: string;
+	title: string;
+	alt: number;
+	note?: string;
+}
+
+export const sections: SectionMeta[] = [
+	{
+		id: "builds",
+		n: "01",
+		title: "What I build — two systems, both AGPL",
+		alt: 3200,
+	},
+	{
+		id: "infrastructure",
+		n: "02",
+		title: "Infrastructure — below the cloud line",
+		alt: 1800,
+	},
+	{ id: "tools", n: "03", title: "Tools — chosen, nothing default", alt: 1400 },
+	{ id: "competition", n: "04", title: "Competition", alt: 900 },
+	{ id: "security", n: "05", title: "Security", alt: 600 },
+	{ id: "contact", n: "06", title: "Contact — valley floor, Zürich", alt: 408 },
+];
+
+// A real line of his, from the tools ledger — set monumental mid-descent.
+export const statement = {
+	alt: 1100,
+	kicker: "field note — from the tools ledger",
+	// <em> renders in alpenglow
+	html: "“I want every layer of my system to match <em>what I mean</em>.”",
+	attr: "Artix · dinit · doas — chosen, nothing default.",
+} as const;
+
+export const heroMedia = {
+	still: "/media/massif-end.jpg",
+	ink: "/media/massif-ink.jpg",
+} as const;
 
 // ContactSection "Find me here" list (verbatim labels + display values)
 export const findMe: Array<LinkRef & { value: string }> = [

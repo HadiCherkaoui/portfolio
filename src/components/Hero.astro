@@ -1,14 +1,36 @@
 ---
-import { profile, links } from "../data/site";
+import { heroMedia, links, profile, survey } from "../data/site";
+
+// The hero is the massif at rest — the settled frame the whole asset saga
+// produced. Still by decision (2026-07-24 review): the survey conceit wants
+// observed terrain, held still.
 ---
 
-<div>
-	<p class="kicker" data-decode>{profile.kicker}</p>
-	<h1><span data-decode-hero>{profile.name}</span></h1>
-	<p class="thesis" data-decode-once set:html={profile.thesisHtml}></p>
-	<p class="lede" data-decode-once set:html={profile.ledeHtml}></p>
-	<div class="cta">
-		<a class="btn pri" href="#builds">Read the Anvil write-up</a>
-		<a class="btn" href={links.gitlab} target="_blank" rel="noopener">GitLab ↗</a>
+<section class="hero" id="top">
+	<div class="hero-media" aria-hidden="true">
+		<img src={heroMedia.still} alt="" fetchpriority="high" />
 	</div>
-</div>
+	<div class="hero-scrim" aria-hidden="true"></div>
+
+	<div class="hero-body">
+		<p class="plate rise">
+			<span>{survey.plate}</span>
+			<span>·</span>
+			<span>{survey.coords}</span>
+			<span>·</span>
+			<span>surveyed {survey.surveyed}</span>
+		</p>
+		<p class="who rise d1">{profile.name} — {profile.role.toLowerCase()}, Zürich</p>
+		<h1 class="rise d2" set:html={profile.thesisHtml} />
+		<p class="lede rise d3" set:html={profile.ledeHtml} />
+		<p class="hero-links rise d4">
+			<a href={links.github} target="_blank" rel="noopener">GitHub</a>
+			<a href={links.gitlab} target="_blank" rel="noopener">GitLab</a>
+			<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+			<a href={links.docs} target="_blank" rel="noopener">docs.cherkaoui.ch</a>
+			<a href={`mailto:${links.email}`}>{links.email}</a>
+		</p>
+	</div>
+
+	<p class="cue" aria-hidden="true">descend ↓ 01 · builds</p>
+</section>
