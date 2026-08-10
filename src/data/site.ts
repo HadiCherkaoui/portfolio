@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: Hadi Cherkaoui <contact@hide.cherkaoui.ch>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Single source of truth for all site copy and links.
 // Copy is captured verbatim from the "Control Plane" design comp
 // (design-comps/portfolio/comp-1.html).

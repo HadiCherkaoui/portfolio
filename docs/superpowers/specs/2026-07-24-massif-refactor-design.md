@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: Hadi Cherkaoui <contact@hide.cherkaoui.ch>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Massif — portfolio refactor design (2026-07-24)
 
 Full-site refactor of hadi.cherkaoui.ch, replacing the 2026-06 "Control Plane" build.

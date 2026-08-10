@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: Hadi Cherkaoui <contact@hide.cherkaoui.ch>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Massif mechanics: the altimeter descent and rail tracking.
 
 /** Swiss thousands separator: 4478 -> "4’478" (de-CH convention). */

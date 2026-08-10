@@ -1,0 +1,56 @@
+version = 1
+
+SPDX-PackageName = "portfolio"
+SPDX-PackageSupplier = "Hadi Cherkaoui <contact@hide.cherkaoui.ch>"
+SPDX-PackageDownloadLocation = "https://gitlab.cherkaoui.ch/HadiCherkaoui/portfolio"
+
+# Files that cannot carry an inline SPDX header without changing behaviour.
+# Everything else is annotated in-file by `reuse annotate`.
+#
+# Copyright notices carry no year on purpose: REUSE makes it optional, copyright
+# attaches automatically under Berne, and a year nobody updates becomes a false
+# claim rather than a useful fact. Git history is the record.
+
+# The root LICENSE is a verbatim copy of LICENSES/AGPL-3.0-or-later.txt, kept
+# because that is where GitLab and GitHub detect the licence. The text is the
+# FSF's, not ours -- `override` stops the 2007 FSF line inside it being reported
+# as this file's copyright.
+[[annotations]]
+path = "LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc. <https://fsf.org/>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Generated, never hand-edited.
+[[annotations]]
+path = "pnpm-lock.yaml"
+SPDX-FileCopyrightText = "Hadi Cherkaoui <contact@hide.cherkaoui.ch>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# JSON has no comment syntax.
+[[annotations]]
+path = ["package.json", "tsconfig.json"]
+SPDX-FileCopyrightText = "Hadi Cherkaoui <contact@hide.cherkaoui.ch>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# '# syntax=' must be line 1 or BuildKit silently unpins the frontend.
+[[annotations]]
+path = "Dockerfile"
+SPDX-FileCopyrightText = "Hadi Cherkaoui <contact@hide.cherkaoui.ch>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Astro components require the `---` frontmatter fence on line 1, and .astro is
+# absent from reuse's extension map entirely -- there is no comment style it can
+# insert safely. Covered here rather than with ten .astro.license sidecars.
+[[annotations]]
+path = "**/*.astro"
+SPDX-FileCopyrightText = "Hadi Cherkaoui <contact@hide.cherkaoui.ch>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Everything under public/ is served verbatim at the site root, so a .license
+# sidecar would become a publicly fetchable URL. Includes the two AI-generated
+# JPGs disclosed in the README, the OG image, icons and robots.txt.
+[[annotations]]
+path = "public/**"
+SPDX-FileCopyrightText = "Hadi Cherkaoui <contact@hide.cherkaoui.ch>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
