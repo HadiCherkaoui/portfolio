@@ -773,6 +773,24 @@ footer.colo a:hover {
 	}
 }
 
+/* Authorship + AGPL source offer. Sits in .colo's second grid column on wide
+   screens, stacks under the links once the grid collapses to 1fr. */
+footer.colo .credit {
+	margin: 0;
+	justify-self: end;
+	text-align: right;
+	text-wrap: balance;
+}
+footer.colo .credit .who {
+	color: var(--muted);
+}
+@media (max-width: 900px) {
+	footer.colo .credit {
+		justify-self: start;
+		text-align: left;
+	}
+}
+
 /* ── rail gutter on wide screens (last so it wins) ───────────── */
 @media (min-width: 1081px) {
 	.hero,

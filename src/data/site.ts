@@ -45,6 +45,7 @@ export const links = {
 	github: "https://github.com/HadiCherkaoui",
 	linkedin: "https://www.linkedin.com/in/hadicherkaoui/",
 	gitlab: "https://gitlab.cherkaoui.ch/HadiCherkaoui",
+	portfolio: "https://gitlab.cherkaoui.ch/HadiCherkaoui/portfolio",
 	anvil: "https://gitlab.cherkaoui.ch/HadiCherkaoui/anvil",
 	lockbox: "https://gitlab.cherkaoui.ch/HadiCherkaoui/lockbox",
 	lockboxController:

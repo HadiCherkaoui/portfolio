@@ -10,4 +10,11 @@ import { links } from "../data/site";
 		<a href={links.docs} target="_blank" rel="noopener">docs.cherkaoui.ch</a> ·
 		<a href={`mailto:${links.email}`}>{links.email}</a>
 	</div>
+	{/* .colo is a two-column grid; this fills the second, previously unused
+	    slot. The name sits at --muted (brighter than the footer's --faint) so
+	    the authorship claim outranks the licence metadata beside it. */}
+	<p class="credit">
+		<span class="who">&copy; Hadi Cherkaoui</span> &middot; AGPL-3.0-or-later &middot;
+		<a href={links.portfolio} target="_blank" rel="noopener">Source</a>
+	</p>
 </footer>
