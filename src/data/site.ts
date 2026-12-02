@@ -58,11 +58,15 @@ export const links = {
 	tryhackme: "https://tryhackme.com/p/HadiCherkaoui",
 	talk: "https://www.vshn.ch/en/blog/cloud-native-computing-switzerland-meetup-may-2026-recap/",
 	email: "contact@hide.cherkaoui.ch",
+	business: "https://cherkaoui.ch",
+	businessRequest: "https://cherkaoui.ch/anfrage",
 } as const;
 
 export const profile = {
 	name: "Hadi Cherkaoui",
 	role: "Platform developer",
+	companyRole: "founder & CEO",
+	company: "Cherkaoui Systems",
 	locationLine: "Zürich, Switzerland",
 	kicker: "platform developer · zürich, ch · rust + kubernetes",
 	status: "open to platform work",
@@ -197,6 +201,28 @@ export const security = {
 	link: { label: "TryHackMe profile", href: links.tryhackme } satisfies LinkRef,
 } as const;
 
+export const company: Build = {
+	name: "Cherkaoui Systems",
+	tag: "— founder & CEO · IT studio, Zürich",
+	paragraphs: [
+		"I founded Cherkaoui Systems and run it as CEO. It is an IT studio in Zürich that sells its work as fixed-price packages: workplace support, Microsoft 365, security and backup, websites, networks, servers and cloud. Software teams can also book Kubernetes and DevOps work.",
+		"Every job starts with a written offer that states scope, price and delivery date, and nothing begins before the client agrees. Private people get PC help: diagnosis, repair, upgrades and builds, with pickup around Zürich.",
+	],
+	links: [
+		{ label: "cherkaoui.ch", href: links.business },
+		{ label: "Request a job", href: links.businessRequest },
+	],
+	spec: [
+		{ k: "role", v: "Founder & CEO", sig: true },
+		{ k: "seat", v: "Zürich" },
+		{ k: "clients", v: "companies · Vereine · self-employed" },
+		{ k: "lines", v: "IT · PC-Hilfe" },
+		{ k: "pricing", v: "fixed, from CHF 140", sig: true },
+		{ k: "reply", v: "within one working day" },
+		{ k: "language", v: "German (de-CH)" },
+	],
+};
+
 // Hero / footer social set
 export const socials: LinkRef[] = [
 	{ label: "GitHub", href: links.github },
@@ -235,15 +261,21 @@ export const sections: SectionMeta[] = [
 		alt: 3200,
 	},
 	{
-		id: "infrastructure",
+		id: "company",
 		n: "02",
+		title: "What I run — Cherkaoui Systems",
+		alt: 2400,
+	},
+	{
+		id: "infrastructure",
+		n: "03",
 		title: "Infrastructure — below the cloud line",
 		alt: 1800,
 	},
-	{ id: "tools", n: "03", title: "Tools — chosen, nothing default", alt: 1400 },
-	{ id: "competition", n: "04", title: "Competition", alt: 900 },
-	{ id: "security", n: "05", title: "Security", alt: 600 },
-	{ id: "contact", n: "06", title: "Contact — valley floor, Zürich", alt: 408 },
+	{ id: "tools", n: "04", title: "Tools — chosen, nothing default", alt: 1400 },
+	{ id: "competition", n: "05", title: "Competition", alt: 900 },
+	{ id: "security", n: "06", title: "Security", alt: 600 },
+	{ id: "contact", n: "07", title: "Contact — valley floor, Zürich", alt: 408 },
 ];
 
 // A real line of his, from the tools ledger — set monumental mid-descent.
@@ -272,6 +304,7 @@ export const findMe: Array<LinkRef & { value: string }> = [
 		href: links.homelabDocs,
 	},
 	{ label: "TryHackMe", value: "HadiCherkaoui", href: links.tryhackme },
+	{ label: "Cherkaoui Systems", value: "cherkaoui.ch", href: links.business },
 	{
 		label: "Email",
 		value: "contact@hide.cherkaoui.ch",

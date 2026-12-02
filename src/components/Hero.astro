@@ -20,7 +20,10 @@ import { heroMedia, links, profile, survey } from "../data/site";
 			<span>·</span>
 			<span>surveyed {survey.surveyed}</span>
 		</p>
-		<p class="who rise d1">{profile.name} — {profile.role.toLowerCase()}, Zürich</p>
+		<p class="who rise d1">
+			{profile.name} — {profile.role.toLowerCase()}, Zürich · {profile.companyRole} of
+			<a href="#company">{profile.company}</a>
+		</p>
 		<h1 class="rise d2" set:html={profile.thesisHtml} />
 		<p class="lede rise d3" set:html={profile.ledeHtml} />
 		<p class="hero-links rise d4">
@@ -28,6 +31,7 @@ import { heroMedia, links, profile, survey } from "../data/site";
 			<a href={links.gitlab} target="_blank" rel="noopener">GitLab</a>
 			<a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
 			<a href={links.docs} target="_blank" rel="noopener">docs.cherkaoui.ch</a>
+			<a href={links.business} target="_blank" rel="noopener">cherkaoui.ch</a>
 			<a href={`mailto:${links.email}`}>{links.email}</a>
 		</p>
 	</div>
