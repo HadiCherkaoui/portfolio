@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-	title = "Hadi Cherkaoui — platform developer",
-	description = "Platform developer based in Zürich, Switzerland. Building in Rust and Go, running k0s on bare metal, and competing in the ICT Championships.",
+	title = "Hadi Cherkaoui — platform developer, founder of Cherkaoui Systems",
+	description = "Platform developer and founder & CEO of Cherkaoui Systems, based in Zürich, Switzerland. Building in Rust and Go, running k0s on bare metal, and competing in the ICT Championships.",
 } = Astro.props;
 
 // Canonical schema.org Person — the site's authoritative identity record for
@@ -23,11 +23,19 @@ const personSchema = {
 	name: "Hadi Cherkaoui",
 	url: "https://hadi.cherkaoui.ch",
 	jobTitle: "platform developer",
-	worksFor: {
-		"@type": "Organization",
-		name: "CM Informatik AG",
-		url: "https://cmi.ch",
-	},
+	worksFor: [
+		{
+			"@type": "Organization",
+			name: "CM Informatik AG",
+			url: "https://cmi.ch",
+		},
+		{
+			"@type": "Organization",
+			name: "Cherkaoui Systems",
+			url: links.business,
+			founder: { "@id": "https://hadi.cherkaoui.ch/#person" },
+		},
+	],
 	address: {
 		"@type": "PostalAddress",
 		addressLocality: "Zürich",

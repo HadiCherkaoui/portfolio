@@ -8,6 +8,7 @@ import Panel from "../components/Panel.astro";
 import Rail from "../components/Rail.astro";
 import {
 	builds,
+	company,
 	competitions,
 	infrastructure,
 	links,
@@ -35,6 +36,16 @@ const sec = Object.fromEntries(sections.map((s) => [s.id, s]));
 		/>
 		<section class="zone" aria-label="Builds">
 			{builds.map((b) => <BuildFeature build={b} />)}
+		</section>
+
+		<Band
+			id="company"
+			alt={sec.company.alt}
+			n={sec.company.n}
+			title={sec.company.title}
+		/>
+		<section class="zone" aria-label="Company">
+			<BuildFeature build={company} />
 		</section>
 
 		<Band
